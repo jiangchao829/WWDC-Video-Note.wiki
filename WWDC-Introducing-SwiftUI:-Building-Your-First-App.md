@@ -18,9 +18,11 @@ struct RoomDetail : View {
 ## 属性定义
 let room: Room
 @State private var zoomed = false
+
 以上两个是在swiftUI中定义属性的方式 （目前还不知@State是啥意思 估计咋其他的session中会解释吧）
 
 ## tableView展示
+
 struct StreetRow: View {
     
     var name: String
@@ -29,7 +31,9 @@ struct StreetRow: View {
         Text("The street name is \(name)")
     }
 }
+
 这就是创建了UITbableViewCell 
+
 struct ListViewDemo: View {
     var body: some View {
         List{
@@ -40,8 +44,10 @@ struct ListViewDemo: View {
         }
     }
 }
+
 list 就等同于OC的tableView 这就是简单的tableView的展示了
 ## 组header和组footer
+
 struct ListViewDemo: View {
     var body: some View {
         return List{
@@ -58,8 +64,10 @@ struct ListViewDemo: View {
         }
     }
 }
+
 Section 相当于OC的组标题  里面的header和footer就是OC的组headr和footer
 ## 编辑模式
+
 struct ListViewDemo: View {
     
     //数据数组
@@ -78,6 +86,7 @@ struct ListViewDemo: View {
         }
     }
 }
+
 这就实现了 tableView的左滑删除
 swiftUI左滑删除你会发现他只要删除cell就行了 你的数据源它会自动删除数据源的数据 因为swiftUI默认实现类似RX系列的双向绑定机制（牛逼）
 
