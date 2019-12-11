@@ -24,9 +24,7 @@ let room: Room
 ## tableView展示
 
 struct StreetRow: View {
-    
     var name: String
-    
     var body: some View {
         Text("The street name is \(name)")
     }
@@ -37,7 +35,6 @@ struct StreetRow: View {
 struct ListViewDemo: View {
     var body: some View {
         List{
-            //当然可以有多种不同的Row哦
             StreetRow(name: "The Lodon Street")
             StreetRow(name: "The Joe's Street")
             StreetRow(name: "The House Street")
@@ -70,7 +67,6 @@ Section 相当于OC的组标题  里面的header和footer就是OC的组headr和f
 
 struct ListViewDemo: View {
     
-    //数据数组
     @State private var streets = [Street(name: "The Lodon Street"), Street(name: "The Joe's Street"), Street(name: "The House Street")]
     
     var body: some View {
