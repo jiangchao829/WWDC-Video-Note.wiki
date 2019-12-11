@@ -6,12 +6,17 @@ https://developer.apple.com/videos/play/wwdc2019/204/
 1：swiftUI的代码风格和语法是完全独立的 和UIKit差距很多
 2: xcode可以和Android Studio一样改动代码 右侧UI实时变化 ps：oc也可以通过一些手段来达到这个效果 但是还是不如这个优雅
 ## demo
+
 struct RoomDetail : View {
+
      let room: Room
+
      var body: some View {
+
          Image(room.imageName)
          .resizable()
          .aspectRatio(contentMode: .fit)
+
 }
 这段代码就是最简单的一个swiftUI的代码 他的意思就是 一个界面里 有一个imageView 他的mode是fit
 很明显的变化就是 没有像UIView的基类 各种.语法 类似于流行的adapter适配器模式的代码风格
@@ -24,42 +29,62 @@ let room: Room
 ## tableView展示
 
 struct StreetRow: View {
+
     var name: String
+
     var body: some View {
         Text("The street name is \(name)")
     }
+
 }
 
 这就是创建了UITbableViewCell 
 
 struct ListViewDemo: View {
+
     var body: some View {
+
         List{
+
             StreetRow(name: "The Lodon Street")
             StreetRow(name: "The Joe's Street")
             StreetRow(name: "The House Street")
+
         }
+
     }
+
 }
 
 list 就等同于OC的tableView 这就是简单的tableView的展示了
 ## 组header和组footer
 
 struct ListViewDemo: View {
+
     var body: some View {
+
         return List{
+
             Section(header:Text("some streets one"), footer: Text("Fotter1")){
+
                 TaskRow()
                 TaskRow()
                 TaskRow()
+
             }
+
             Section(header:Text("some streets two"), footer: Text("Fotter2")){
+
                 TaskRow()
                 TaskRow()
                 TaskRow()
+
             }
+
         }
+
     }
+
 }
 
 Section 相当于OC的组标题  里面的header和footer就是OC的组headr和footer
@@ -80,7 +105,9 @@ struct ListViewDemo: View {
                 StreetRow(street: street)
             }.onDelete(perform: deleteRow)
         }
+
     }
+
 }
 
 这就实现了 tableView的左滑删除
